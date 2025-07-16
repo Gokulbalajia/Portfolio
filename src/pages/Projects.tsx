@@ -3,59 +3,38 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
-import { Github, ArrowRight } from "lucide-react";
+import { Github, ArrowRight, Globe } from "lucide-react";
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
 
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with React, Node.js, and MongoDB",
-      tech: ["React", "Node.js", "MongoDB", "Stripe"],
+      title: "Portfolio Website with CI/CD",
+      description: "Developed a basic portfolio website and automated the deployment process using GitHub Actions. Set up a CI/CD pipeline that triggers on every commit to the main branch, ensuring continuous delivery.",
+      tech: ["HTML", "GitHub Actions", "Linux", "CI/CD"],
       image: "/placeholder.svg",
       github: "#",
-      demo: "#"
+      demo: "#",
+      status: "Completed"
     },
     {
-      title: "AI Dashboard",
-      description: "Interactive dashboard for AI model monitoring and analytics",
-      tech: ["React", "Python", "TensorFlow", "D3.js"],
+      title: "Frontend Web Development",
+      description: "Developed small frontend websites using HTML, along with CSS for styling and JavaScript for basic interactivity. Focused on creating responsive and user-friendly interfaces.",
+      tech: ["HTML", "CSS", "JavaScript", "Responsive Design"],
       image: "/placeholder.svg",
       github: "#",
-      demo: "#"
+      demo: "#",
+      status: "Completed"
     },
     {
-      title: "Mobile App",
-      description: "Cross-platform mobile app with React Native and Firebase",
-      tech: ["React Native", "Firebase", "Redux", "TypeScript"],
+      title: "DevOps & Cloud Learning Journey",
+      description: "Currently learning and preparing to start hands-on projects to apply DevOps and cloud skills. Exploring containerization, orchestration, and cloud platform technologies.",
+      tech: ["Docker", "Kubernetes", "AWS", "DevOps"],
       image: "/placeholder.svg",
       github: "#",
-      demo: "#"
-    },
-    {
-      title: "3D Portfolio",
-      description: "Interactive 3D portfolio website using Three.js and React",
-      tech: ["Three.js", "React", "Blender", "GSAP"],
-      image: "/placeholder.svg",
-      github: "#",
-      demo: "#"
-    },
-    {
-      title: "Blockchain DApp",
-      description: "Decentralized application built on Ethereum with Web3",
-      tech: ["Solidity", "Web3.js", "React", "Ethereum"],
-      image: "/placeholder.svg",
-      github: "#",
-      demo: "#"
-    },
-    {
-      title: "Video Streaming",
-      description: "Netflix-like streaming platform with advanced features",
-      tech: ["Next.js", "FFmpeg", "AWS", "PostgreSQL"],
-      image: "/placeholder.svg",
-      github: "#",
-      demo: "#"
+      demo: "#",
+      status: "In Progress"
     }
   ];
 
@@ -77,8 +56,8 @@ const Projects = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              A showcase of my recent work, featuring cutting-edge technologies 
-              and innovative solutions across various domains.
+              A showcase of my development journey, featuring frontend development, 
+              DevOps automation, and continuous learning in cloud technologies.
             </p>
           </motion.div>
 
@@ -107,6 +86,15 @@ const Projects = () => {
                       className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent" />
+                    <div className="absolute top-4 right-4">
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        project.status === 'Completed' 
+                          ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
+                          : 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
+                      }`}>
+                        {project.status}
+                      </span>
+                    </div>
                   </div>
                   
                   <div className="p-6">
@@ -131,6 +119,7 @@ const Projects = () => {
                         size="sm"
                         variant="outline"
                         className="border-neon-blue text-neon-blue hover:bg-neon-blue hover:text-dark-bg transition-all duration-300 flex-1"
+                        disabled={project.status === 'In Progress'}
                       >
                         <Github size={16} className="mr-2" />
                         Code
@@ -138,9 +127,10 @@ const Projects = () => {
                       <Button
                         size="sm"
                         className="bg-gradient-to-r from-neon-purple to-neon-pink hover:from-neon-pink hover:to-neon-blue transition-all duration-300 flex-1"
+                        disabled={project.status === 'In Progress'}
                       >
-                        Demo
-                        <ArrowRight size={16} className="ml-2" />
+                        <Globe size={16} className="mr-2" />
+                        View
                       </Button>
                     </div>
                   </div>
@@ -148,6 +138,33 @@ const Projects = () => {
               </motion.div>
             ))}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="text-center mt-16"
+          >
+            <div className="glass-effect p-8 rounded-3xl max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">What's Next?</h2>
+              <p className="text-gray-300 mb-6">
+                I'm actively learning DevOps and cloud technologies, preparing to build more complex 
+                projects involving containerization, orchestration, and cloud deployment. 
+                Stay tuned for upcoming projects!
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <span className="px-4 py-2 bg-neon-purple/20 text-neon-purple rounded-full border border-neon-purple/30">
+                  Docker & Kubernetes
+                </span>
+                <span className="px-4 py-2 bg-neon-blue/20 text-neon-blue rounded-full border border-neon-blue/30">
+                  AWS Cloud Services
+                </span>
+                <span className="px-4 py-2 bg-neon-pink/20 text-neon-pink rounded-full border border-neon-pink/30">
+                  Infrastructure as Code
+                </span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </PageTransition>

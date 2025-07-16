@@ -22,17 +22,41 @@ const Contact = () => {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    try {
+      // Using Formspree service to send emails to your Gmail
+      const response = await fetch('https://formspree.io/f/your-form-id', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          _replyto: data.email,
+          _subject: `New message from ${data.name} via Portfolio`,
+          _to: 'gokulbalajia.profile@gmail.com'
+        }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you for reaching out. I'll get back to you soon at gokulbalajia.profile@gmail.com.",
+        });
+        reset();
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast({
+        title: "Error Sending Message",
+        description: "Please try again or contact me directly at gokulbalajia.profile@gmail.com",
+        variant: "destructive",
+      });
+    }
     
-    console.log("Form submitted:", data);
-    
-    toast({
-      title: "Message Sent Successfully!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-    
-    reset();
     setIsSubmitting(false);
   };
 
@@ -55,7 +79,7 @@ const Contact = () => {
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Have a project in mind or want to collaborate? I'd love to hear from you. 
-              Let's create something amazing together!
+              Messages will be sent directly to gokulbalajia.profile@gmail.com
             </p>
           </motion.div>
 
@@ -133,26 +157,28 @@ const Contact = () => {
               className="space-y-8"
             >
               <div className="glass-effect p-6 rounded-2xl">
-                <h3 className="text-xl font-bold text-neon-blue mb-4">Quick Response</h3>
+                <h3 className="text-xl font-bold text-neon-blue mb-4">Direct Contact</h3>
+                <p className="text-gray-300 mb-2">
+                  Email: gokulbalajia.profile@gmail.com
+                </p>
                 <p className="text-gray-300">
-                  I typically respond to all inquiries within 24 hours. For urgent 
-                  projects, feel free to mention it in your message.
+                  I typically respond to all inquiries within 24 hours.
                 </p>
               </div>
               
               <div className="glass-effect p-6 rounded-2xl">
-                <h3 className="text-xl font-bold text-neon-purple mb-4">Collaboration</h3>
+                <h3 className="text-xl font-bold text-neon-purple mb-4">Learning & Growth</h3>
                 <p className="text-gray-300">
-                  Open to both short-term projects and long-term partnerships. 
-                  Let's discuss how we can work together.
+                  Currently expanding my skills in DevOps and cloud technologies. 
+                  Open to learning opportunities and collaborative projects.
                 </p>
               </div>
               
               <div className="glass-effect p-6 rounded-2xl">
                 <h3 className="text-xl font-bold text-neon-pink mb-4">Availability</h3>
                 <p className="text-gray-300">
-                  Currently accepting new projects. My schedule is flexible 
-                  and I can adapt to different time zones.
+                  Available for projects and eager to apply my growing skills 
+                  in real-world scenarios.
                 </p>
               </div>
             </motion.div>
