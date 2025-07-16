@@ -7,14 +7,10 @@ const Skills = () => {
   const [animatedCounts, setAnimatedCounts] = useState<{ [key: string]: number }>({});
 
   const skills = [
-    { name: "React/Next.js", level: 95, color: "neon-blue" },
-    { name: "TypeScript", level: 90, color: "neon-purple" },
-    { name: "Node.js", level: 85, color: "neon-pink" },
-    { name: "Python", level: 80, color: "neon-blue" },
-    { name: "Three.js", level: 75, color: "neon-purple" },
-    { name: "UI/UX Design", level: 88, color: "neon-pink" },
-    { name: "MongoDB", level: 82, color: "neon-blue" },
-    { name: "AWS/Cloud", level: 78, color: "neon-purple" }
+    { name: "JavaScript", level: 70, color: "neon-blue" },
+    { name: "HTML5", level: 80, color: "neon-purple" },
+    { name: "CSS", level: 70, color: "neon-pink" },
+    { name: "Python", level: 80, color: "neon-blue" }
   ];
 
   useEffect(() => {
@@ -68,73 +64,77 @@ const Skills = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.8 }}
-                className="glass-effect p-6 rounded-2xl"
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: index * 0.1 + 0.5 }}
-                    className={`text-lg font-bold bg-gradient-to-r ${getColorClass(skill.color)} bg-clip-text text-transparent`}
-                  >
-                    {animatedCounts[skill.name] || 0}%
-                  </motion.span>
-                </div>
-                
-                <div className="relative w-full h-3 bg-gray-700 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${skill.level}%` }}
-                    transition={{ delay: index * 0.1 + 0.5, duration: 1, ease: "easeOut" }}
-                    className={`h-full bg-gradient-to-r ${getColorClass(skill.color)} rounded-full relative`}
-                  >
-                    <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full" />
-                  </motion.div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
+          {/* Languages Section */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
+              <span className="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                Languages
+              </span>
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 + index * 0.1, duration: 0.8 }}
+                  className="glass-effect p-6 rounded-2xl"
+                >
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 + index * 0.1 + 0.5 }}
+                      className={`text-lg font-bold bg-gradient-to-r ${getColorClass(skill.color)} bg-clip-text text-transparent`}
+                    >
+                      {animatedCounts[skill.name] || 0}%
+                    </motion.span>
+                  </div>
+                  
+                  <div className="relative w-full h-3 bg-gray-700 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${skill.level}%` }}
+                      transition={{ delay: 0.5 + index * 0.1 + 0.5, duration: 1, ease: "easeOut" }}
+                      className={`h-full bg-gradient-to-r ${getColorClass(skill.color)} rounded-full relative`}
+                    >
+                      <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full" />
+                    </motion.div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Categories Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.8 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             <div className="glass-effect p-6 rounded-2xl text-center">
               <motion.h3
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: 1, duration: 0.5 }}
-                className="text-3xl font-bold text-neon-blue mb-2"
-              >
-                Frontend
-              </motion.h3>
-              <p className="text-gray-300 text-sm">
-                React, Vue, Angular, TypeScript, Tailwind CSS
-              </p>
-            </div>
-            
-            <div className="glass-effect p-6 rounded-2xl text-center">
-              <motion.h3
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
                 transition={{ delay: 1.2, duration: 0.5 }}
-                className="text-3xl font-bold text-neon-purple mb-2"
+                className="text-2xl font-bold text-neon-blue mb-4"
               >
-                Backend
+                Languages
               </motion.h3>
-              <p className="text-gray-300 text-sm">
-                Node.js, Python, Django, PostgreSQL, MongoDB
-              </p>
+              <div className="space-y-2 text-gray-300">
+                <p className="text-sm">• JavaScript (70%)</p>
+                <p className="text-sm">• HTML5 (80%)</p>
+                <p className="text-sm">• CSS (70%)</p>
+                <p className="text-sm">• Python (80%)</p>
+              </div>
             </div>
             
             <div className="glass-effect p-6 rounded-2xl text-center">
@@ -142,13 +142,31 @@ const Skills = () => {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 1.4, duration: 0.5 }}
-                className="text-3xl font-bold text-neon-pink mb-2"
+                className="text-2xl font-bold text-neon-purple mb-4"
               >
-                Tools
+                Frameworks & Libraries
               </motion.h3>
-              <p className="text-gray-300 text-sm">
-                Docker, AWS, Git, Figma, Three.js, GSAP
-              </p>
+              <div className="space-y-2 text-gray-300">
+                <p className="text-sm">• React.js</p>
+                <p className="text-sm">• Gradle</p>
+              </div>
+            </div>
+            
+            <div className="glass-effect p-6 rounded-2xl text-center">
+              <motion.h3
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 1.6, duration: 0.5 }}
+                className="text-2xl font-bold text-neon-pink mb-4"
+              >
+                Tools & Workflow
+              </motion.h3>
+              <div className="space-y-2 text-gray-300">
+                <p className="text-sm">• Linux</p>
+                <p className="text-sm">• Visual Studio</p>
+                <p className="text-sm">• Figma</p>
+                <p className="text-sm">• Git</p>
+              </div>
             </div>
           </motion.div>
         </div>
