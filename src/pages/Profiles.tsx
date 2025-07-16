@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
 import { Github, Linkedin, Instagram, Youtube, Twitter } from "lucide-react";
@@ -9,7 +8,7 @@ const Profiles = () => {
       name: "GitHub",
       description: "Open source projects and code repositories",
       icon: Github,
-      url: "https://github.com",
+      url: "https://github.com/Gokulbalajia",
       color: "neon-blue",
       stats: "150+ repositories"
     },
@@ -17,7 +16,7 @@ const Profiles = () => {
       name: "LinkedIn",
       description: "Professional network and career updates",
       icon: Linkedin,
-      url: "https://linkedin.com",
+      url: "https://www.linkedin.com/in/gokulbalajia-profile1/",
       color: "neon-purple",
       stats: "2k+ connections"
     },
@@ -25,7 +24,7 @@ const Profiles = () => {
       name: "Instagram",
       description: "Behind the scenes and creative content",
       icon: Instagram,
-      url: "https://instagram.com",
+      url: "https://instagram.com/gokul_balaji_offl",
       color: "neon-pink",
       stats: "5k+ followers"
     },
@@ -33,15 +32,15 @@ const Profiles = () => {
       name: "YouTube",
       description: "Tech tutorials and coding walkthroughs",
       icon: Youtube,
-      url: "https://youtube.com",
+      url: "https://www.youtube.com/channel/UC3lg1tVOzbsgKEpopGEviJw",
       color: "neon-blue",
       stats: "10k+ subscribers"
     },
     {
-      name: "Twitter",
+      name: "X (Twitter)",
       description: "Tech insights and industry discussions",
       icon: Twitter,
-      url: "https://twitter.com",
+      url: "https://twitter.com/gokulbalajioffl",
       color: "neon-purple",
       stats: "3k+ followers"
     }
@@ -142,7 +141,7 @@ const Profiles = () => {
             </div>
           </motion.div>
 
-          {/* Coding Platforms */}
+          {/* Competitive Programming */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

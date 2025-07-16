@@ -11,7 +11,6 @@ import Resume from "./pages/Resume";
 import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
-import Articles from "./pages/Articles";
 import Profiles from "./pages/Profiles";
 import Navigation from "./components/Navigation";
 import ParticlesBackground from "./components/ParticlesBackground";
@@ -36,7 +35,6 @@ const App = () => (
               <Route path="/projects" element={<Projects />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/articles" element={<Articles />} />
               <Route path="/profiles" element={<Profiles />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
