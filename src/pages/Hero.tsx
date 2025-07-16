@@ -45,7 +45,7 @@ const Hero = () => {
             className="text-5xl md:text-7xl font-bold mb-6 text-glow"
           >
             <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent">
-              John Doe
+              Gokul Balaji A
             </span>
           </motion.h1>
 
@@ -54,7 +54,7 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="text-xl md:text-2xl text-gray-300 mb-4"
           >
-            Full Stack Developer & Creative Technologist
+            DevOps Engineer & Frontend Developer
           </motion.p>
 
           <motion.p
@@ -62,9 +62,8 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
             className="text-lg text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed"
           >
-            Crafting exceptional digital experiences with cutting-edge technologies. 
-            Passionate about creating innovative solutions that bridge the gap between 
-            design and functionality.
+            Passionate about creating innovative digital solutions and learning cutting-edge technologies. 
+            Eager to contribute to exciting projects and grow in the world of DevOps and Frontend Development.
           </motion.p>
 
           <motion.div
@@ -90,25 +89,6 @@ const Hero = () => {
                 Get In Touch
               </Button>
             </Link>
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center"
-          >
-            <div className="glass-effect p-6 rounded-2xl">
-              <h3 className="text-3xl font-bold text-neon-blue mb-2">50+</h3>
-              <p className="text-gray-400">Projects Completed</p>
-            </div>
-            <div className="glass-effect p-6 rounded-2xl">
-              <h3 className="text-3xl font-bold text-neon-purple mb-2">5+</h3>
-              <p className="text-gray-400">Years Experience</p>
-            </div>
-            <div className="glass-effect p-6 rounded-2xl">
-              <h3 className="text-3xl font-bold text-neon-pink mb-2">100%</h3>
-              <p className="text-gray-400">Client Satisfaction</p>
-            </div>
           </motion.div>
         </motion.div>
 
