@@ -54,7 +54,7 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="text-xl md:text-2xl text-gray-300 mb-4"
           >
-            DevOps Engineer & Frontend Developer
+            Full Stack Developer
           </motion.p>
 
           <motion.p
