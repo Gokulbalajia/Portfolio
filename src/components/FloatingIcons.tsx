@@ -19,7 +19,7 @@ const IconMesh = ({ position, color }: { position: [number, number, number]; col
 
 const FloatingIcons = () => {
   return (
-    <div className="absolute inset-0 z-10">
+    <div className="absolute inset-0 z-10 pointer-events-none">
       <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} intensity={1} />

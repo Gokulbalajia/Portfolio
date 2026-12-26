@@ -13,6 +13,7 @@ import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
 import Profiles from "./pages/Profiles";
 import Navigation from "./components/Navigation";
+import SwipeNavigation from "./components/SwipeNavigation";
 import ParticlesBackground from "./components/ParticlesBackground";
 import NotFound from "./pages/NotFound";
 
@@ -27,18 +28,20 @@ const App = () => (
         <ParticlesBackground />
         <BrowserRouter>
           <Navigation />
-          <AnimatePresence mode="wait">
-            <Routes>
-              <Route path="/" element={<Hero />} />
-              <Route path="/cta" element={<CallToAction />} />
-              <Route path="/resume" element={<Resume />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/skills" element={<Skills />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/profiles" element={<Profiles />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </AnimatePresence>
+          <SwipeNavigation>
+            <AnimatePresence mode="wait">
+              <Routes>
+                <Route path="/" element={<Hero />} />
+                <Route path="/cta" element={<CallToAction />} />
+                <Route path="/resume" element={<Resume />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/skills" element={<Skills />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/profiles" element={<Profiles />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </AnimatePresence>
+          </SwipeNavigation>
         </BrowserRouter>
       </div>
     </TooltipProvider>

@@ -55,13 +55,16 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html,
   body {
-    @apply bg-dark-bg text-foreground font-sans;
     overflow-x: hidden;
+    max-width: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  html {
-    scroll-behavior: smooth;
+  body {
+    @apply bg-dark-bg text-foreground font-sans;
   }
 }
 
@@ -77,6 +80,7 @@ All colors MUST be HSL.
   }
   
   .glass-effect {
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);

@@ -13,7 +13,7 @@ const PageTransition = ({ children }: PageTransitionProps) => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="min-h-screen"
+      className="min-h-[100dvh] w-full overflow-x-hidden relative"
     >
       {children}
     </motion.div>

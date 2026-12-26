@@ -81,22 +81,31 @@ const Profiles = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-32 px-6 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-neon-purple/5 via-transparent to-neon-blue/5 animate-gradient-shift bg-400%" />
+      <div className="min-h-[100dvh] pt-24 sm:pt-32 px-4 sm:px-6 pb-12 sm:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-br from-neon-purple/5 via-transparent to-neon-blue/5 animate-gradient-shift bg-400% pointer-events-none" />
         
         <div className="relative z-20 max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-glow">
+            <div className="flex justify-center mb-4 sm:mb-6">
+              <div className="p-1 rounded-full bg-gradient-to-tr from-neon-purple via-neon-blue to-neon-pink shadow-[0_0_25px_rgba(0,245,255,0.35)]">
+                <img
+                  src="/profile.jpg"
+                  alt="Gokul Balaji A"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-top border-2 border-dark-bg"
+                />
+              </div>
+            </div>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6 text-glow">
               <span className="bg-gradient-to-r from-neon-purple via-neon-blue to-neon-pink bg-clip-text text-transparent">
                 Coding Profiles
               </span>
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
               Connect with me across various platforms and explore my coding journey 
               through different competitive programming and social platforms.
             </p>
@@ -107,10 +116,10 @@ const Profiles = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="mb-16"
+            className="mb-10 sm:mb-16"
           >
-            <h2 className="text-2xl font-bold text-white mb-8 text-center">Social Profiles</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-5 sm:mb-8 text-center">Social Profiles</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {profiles.map((profile, index) => {
                 const Icon = profile.icon;
                 const colors = getColorClasses(profile.color);
@@ -125,11 +134,11 @@ const Profiles = () => {
                       scale: 1.05,
                       boxShadow: `0 20px 40px rgba(0, 245, 255, 0.2)`
                     }}
-                    className={`glass-effect p-6 rounded-2xl cursor-pointer group border ${colors.border}`}
-                    onClick={() => window.open(profile.url, '_blank')}
+                    className={`glass-effect p-5 sm:p-6 rounded-2xl cursor-pointer group border ${colors.border}`}
+                    onClick={() => window.open(profile.url, '_blank', 'noopener,noreferrer')}
                   >
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${colors.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className={`${colors.text} group-hover:animate-pulse`} size={32} />
+                    <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${colors.bg} flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon className={`${colors.text} group-hover:animate-pulse`} size={28} />
                     </div>
                     
                     <h3 className={`text-xl font-bold ${colors.text} mb-2`}>{profile.name}</h3>
@@ -147,8 +156,8 @@ const Profiles = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <h2 className="text-2xl font-bold text-white mb-8 text-center">Competitive Programming</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-5 sm:mb-8 text-center">Competitive Programming</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
               {codingProfiles.map((platform, index) => {
                 const colors = getColorClasses(platform.color);
                 
@@ -159,12 +168,12 @@ const Profiles = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6 + index * 0.1, duration: 0.8 }}
                     whileHover={{ y: -10 }}
-                    className={`glass-effect p-8 rounded-2xl text-center border ${colors.border}`}
+                    className={`glass-effect p-6 sm:p-8 rounded-2xl text-center border ${colors.border}`}
                   >
                     <motion.div
                       animate={{ rotate: [0, 5, -5, 0] }}
                       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                      className={`w-20 h-20 rounded-3xl bg-gradient-to-br ${colors.bg} flex items-center justify-center mx-auto mb-6`}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${colors.bg} flex items-center justify-center mx-auto mb-4 sm:mb-6`}
                     >
                       <span className={`text-2xl font-bold ${colors.text}`}>
                         {platform.name.slice(0, 2)}
